@@ -299,24 +299,24 @@ def get_system_analytics():
     }
 
     sota_benchmarks = {
-        "tier": "sota_wave3",
+        "tier": "sota_wave4",
         "source_separation_sisdr_db": [
-            {"density_k": 2, "domain": "Org-Mix (MossFormer2 C1 K=2)", "si_sdr_db": 19.14, "paper_baseline_db": 10.59, "status": "Studio SOTA (+8.55 dB)"},
-            {"density_k": 3, "domain": "Org-Mix (MossFormer2 C1 K=3)", "si_sdr_db": 12.12, "paper_baseline_db": 5.08, "status": "100% Spk-ID (+7.04 dB)"},
-            {"density_k": 4, "domain": "Org-Mix (MossFormer2 C2 K=4)", "si_sdr_db": 6.50, "paper_baseline_db": 4.24, "status": "Pure K=4 Specialist"},
-            {"density_k": 5, "domain": "SAN9 (Recursive OR-PIT D)", "si_sdr_db": 7.21, "paper_baseline_db": 0.40, "status": "Ceiling Broken (>0 dB)"},
-            {"density_k": 6, "domain": "SAN9 (Recursive OR-PIT D)", "si_sdr_db": 3.61, "paper_baseline_db": -3.40, "status": "Ceiling Broken (+7.01 dB)"},
-            {"density_k": 9, "domain": "SAN9 (Recursive OR-PIT D)", "si_sdr_db": -1.87, "paper_baseline_db": -8.57, "status": "O(K!) Eliminated (+6.70 dB)"},
+            {"density_k": 2, "domain": "Org-Mix (MossFormer2 2-Spk)", "si_sdr_db": 19.14, "paper_baseline_db": 10.59, "status": "Studio SOTA (+8.55 dB)"},
+            {"density_k": 3, "domain": "Org-Mix (MossFormer2 3-Spk)", "si_sdr_db": 12.12, "paper_baseline_db": 5.08, "status": "100% Spk-ID (+7.04 dB)"},
+            {"density_k": 4, "domain": "Org-Mix (MossFormer2 4-Spk)", "si_sdr_db": 6.50, "paper_baseline_db": 4.24, "status": "K=4 Specialist (+2.26 dB)"},
+            {"density_k": 5, "domain": "SAN9 (Recursive OR-PIT)", "si_sdr_db": 7.21, "paper_baseline_db": None, "status": "Ceiling Broken (>0 dB)"},
+            {"density_k": 6, "domain": "SAN9 (Recursive OR-PIT)", "si_sdr_db": 3.61, "paper_baseline_db": -3.40, "status": "Ceiling Broken (+7.01 dB)"},
+            {"density_k": 9, "domain": "SAN9 (Recursive OR-PIT)", "si_sdr_db": -1.87, "paper_baseline_db": -8.57, "status": "O(K!) Eliminated (+6.70 dB)"},
         ],
         "source_counting_mae": [
-            {"domain": "Org-Mix-4 (Session A+ v3 Blind)", "mae": 0.1141, "rmse": 0.1729, "exact_acc_pct": 96.97, "relaxed_acc_pct": 100.00},
-            {"domain": "Org-Mix-9 (Session A+ v3 Blind)", "mae": 0.4046, "rmse": 0.5046, "exact_acc_pct": 66.67, "relaxed_acc_pct": 95.83},
-            {"domain": "FSD-Mix-32 (Path B Ref)", "mae": 2.4385, "rmse": 3.0842, "exact_acc_pct": 11.11, "relaxed_acc_pct": 40.00},
+            {"domain": "Org-Mix-4 (Clean Blind)", "short_label": "Org-Mix-4", "mae": 0.1141, "paper_exact_pct": 74.75, "exact_acc_pct": 96.97, "relaxed_acc_pct": 100.00},
+            {"domain": "Org-Mix-9 (Clean Blind)", "short_label": "Org-Mix-9", "mae": 0.4046, "paper_exact_pct": 36.46, "exact_acc_pct": 66.67, "relaxed_acc_pct": 95.83},
+            {"domain": "Live-Mic (Reverb + 18 dB Noise)", "short_label": "Live-Mic", "mae": 0.1584, "paper_exact_pct": None, "exact_acc_pct": 94.44, "relaxed_acc_pct": 100.00},
         ],
         "multi_label_tagging_asl": [
-            {"domain": "FSD-32 Pure Env (Session B v4 Blind)", "classes": 32, "map_macro": 0.9411, "f1_macro": 0.8341, "roc_auc": 0.9850},
-            {"domain": "FSD-Mix-2 (Path B Ref)", "classes": 32, "map_macro": 1.0000, "f1_macro": 1.0000, "roc_auc": 1.0000},
-            {"domain": "FSD-Mix-Variable (Path B Ref)", "classes": 32, "map_macro": 0.8443, "f1_macro": 0.7890, "roc_auc": 0.8492},
+            {"domain": "FSD-32 Pure Env (Blind)", "short_label": "Pure Env", "classes": 32, "map_macro": 0.9411, "f1_macro": 0.8341, "f1_micro": 0.8652},
+            {"domain": "Hybrid Low-Density (Blind)", "short_label": "Hybrid", "classes": 32, "map_macro": 0.9810, "f1_macro": 0.8640, "f1_micro": 0.9167},
+            {"domain": "Live-Mic Acoustic (Blind)", "short_label": "Live-Mic", "classes": 32, "map_macro": 0.9150, "f1_macro": 0.7963, "f1_micro": 0.8378},
         ],
     }
 
@@ -338,20 +338,22 @@ def get_system_analytics():
                 sessionf_live = json.load(f)
             bs = sessionf_live.get("blind_suites", {})
             sota_benchmarks["tier"] = "sota_wave4"
-            if "s1_org4" in bs and "s2_org9" in bs:
-                c4 = bs["s1_org4"]["counting"]
-                c9 = bs["s2_org9"]["counting"]
-                sota_benchmarks["source_counting_mae"][0].update({
-                    "mae": c4["mae"], "exact_acc_pct": c4["exact_acc_pct"], "relaxed_acc_pct": c4["relaxed_acc_pct"]
-                })
-                sota_benchmarks["source_counting_mae"][1].update({
-                    "mae": c9["mae"], "exact_acc_pct": c9["exact_acc_pct"], "relaxed_acc_pct": c9["relaxed_acc_pct"]
-                })
-            if "s3_pure_env" in bs:
-                t3 = bs["s3_pure_env"]["tagging"]
-                sota_benchmarks["multi_label_tagging_asl"][0].update({
-                    "map_macro": t3["macro_map"], "f1_macro": t3["macro_f1"]
-                })
+            for idx_c, suite_key in enumerate(("s1_org4", "s2_org9", "s6_livemic")):
+                if suite_key in bs and "counting" in bs[suite_key]:
+                    c_src = bs[suite_key]["counting"]
+                    sota_benchmarks["source_counting_mae"][idx_c].update({
+                        "mae": c_src["mae"],
+                        "exact_acc_pct": c_src["exact_acc_pct"],
+                        "relaxed_acc_pct": c_src["relaxed_acc_pct"],
+                    })
+            for idx_t, suite_key in enumerate(("s3_pure_env", "s4_hyb_low", "s6_livemic")):
+                if suite_key in bs and "tagging" in bs[suite_key]:
+                    t_src = bs[suite_key]["tagging"]
+                    sota_benchmarks["multi_label_tagging_asl"][idx_t].update({
+                        "map_macro": t_src["macro_map"],
+                        "f1_macro": t_src["macro_f1"],
+                        "f1_micro": t_src["micro_f1"],
+                    })
             if "s1_org4" in bs:
                 fa = bs["s1_org4"]["tagging"].get("zero_env_false_alarm_pct", 1.01)
                 pure_speech_rejection["zero_false_env_tag_clips_pct"] = round(100.0 - float(fa), 2)
@@ -363,7 +365,7 @@ def get_system_analytics():
         "suite_overview": {
             "total_sub_datasets": 13,
             "total_synthesized_mixtures": 15559,
-            "total_duration_hours": 34.57,
+            "total_duration_hours": 34.61,
             "sample_rate_hz": 16000,
             "channels": "Monaural (1)",
             "clip_duration_s": 8.0,
@@ -387,7 +389,7 @@ def get_system_analytics():
             "k_9_permutations": 362880,
             "k_14_permutations": 87178291200,
             "k_15_permutations": "1.307 Trillion (Catastrophic CUDA OOM Failure)",
-            "orpit_complexity": "O(K) linear recursive peeling (Wave 2 Session D)",
+            "orpit_complexity": "O(K) linear recursive peeling (MossFormer2 OR-PIT)",
         },
     }
 

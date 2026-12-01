@@ -718,7 +718,7 @@
                                         <h2 class="card-title">
                                             <span>Source count</span>
                                         </h2>
-                                        <span class="badge" id="kModelBadge">SANADA-SOTA-SessionAplus</span>
+                                        <span class="badge" id="kModelBadge">SANADA SOTA · 2D Counter</span>
                                     </div>
                                     <div class="k-hero-box">
                                         <div class="k-hero-number" id="kHeroNumber">—</div>
@@ -781,7 +781,7 @@
                                         <h2 class="card-title">
                                             <span>Active tags</span>
                                         </h2>
-                                        <span class="badge" id="taggingModelBadge">SANADA-SOTA-SessionB-v4 (32-Class)</span>
+                                        <span class="badge" id="taggingModelBadge">SANADA SOTA · FSD-32 Tagger</span>
                                     </div>
                                     <div id="probBarsContainer">
                                         <div class="ghost-empty-state">
@@ -1038,38 +1038,38 @@
                                 FSD-Mix synthesizes mixtures containing 2 to 32 concurrent active sound events drawn from these 32 acoustic classes:
                             </p>
                             <div class="chip-cloud">
+                                <span class="class-chip">Acoustic Guitar</span>
+                                <span class="class-chip">Applause</span>
                                 <span class="class-chip">Bark</span>
-                                <span class="class-chip">Bell</span>
+                                <span class="class-chip">Bus</span>
+                                <span class="class-chip">Cello</span>
                                 <span class="class-chip">Chime</span>
+                                <span class="class-chip">Clarinet</span>
+                                <span class="class-chip">Computer Keyboard</span>
                                 <span class="class-chip">Cough</span>
-                                <span class="class-chip">Door</span>
-                                <span class="class-chip">Drawer</span>
-                                <span class="class-chip">Fart</span>
-                                <span class="class-chip">Finger_snap</span>
-                                <span class="class-chip">Gasp</span>
-                                <span class="class-chip">Giggle</span>
+                                <span class="class-chip">Drawer Open/Close</span>
+                                <span class="class-chip">Electric Piano</span>
+                                <span class="class-chip">Fireworks</span>
+                                <span class="class-chip">Flute</span>
                                 <span class="class-chip">Glockenspiel</span>
                                 <span class="class-chip">Gong</span>
+                                <span class="class-chip">Gunshot/Gunfire</span>
                                 <span class="class-chip">Harmonica</span>
-                                <span class="class-chip">Hi-hat</span>
-                                <span class="class-chip">Keys</span>
-                                <span class="class-chip">Knock</span>
+                                <span class="class-chip">Keys Jangling</span>
                                 <span class="class-chip">Laughter</span>
-                                <span class="class-chip">Microwave</span>
-                                <span class="class-chip">Oodle</span>
-                                <span class="class-chip">Piano</span>
-                                <span class="class-chip">Raindrop</span>
+                                <span class="class-chip">Meow</span>
+                                <span class="class-chip">Microwave Oven</span>
+                                <span class="class-chip">Oboe</span>
+                                <span class="class-chip">Saxophone</span>
                                 <span class="class-chip">Scissors</span>
-                                <span class="class-chip">Screaming</span>
-                                <span class="class-chip">Sigh</span>
-                                <span class="class-chip">Sink_filling</span>
-                                <span class="class-chip">Sneeze</span>
-                                <span class="class-chip">Snort</span>
-                                <span class="class-chip">Tambourine</span>
-                                <span class="class-chip">Tap</span>
+                                <span class="class-chip">Shatter</span>
+                                <span class="class-chip">Snare Drum</span>
+                                <span class="class-chip">Squeak</span>
                                 <span class="class-chip">Tearing</span>
                                 <span class="class-chip">Telephone</span>
-                                <span class="class-chip">Tick-tock</span>
+                                <span class="class-chip">Trumpet</span>
+                                <span class="class-chip">Violin/Fiddle</span>
+                                <span class="class-chip">Writing</span>
                             </div>
                         </div>
                     </div>
@@ -1081,7 +1081,7 @@
                 <section class="view-page" id="pageAnalytics">
                     <div class="page-header">
                         <h1 class="page-title">Benchmark Results &amp; Complexity Ceiling Analytics</h1>
-                        <p class="page-desc">Empirical evaluations demonstrating the performance ceiling where speech separation degrades below 0 dB SI-SDR while source counting and multi-label tagging scale robustly.</p>
+                        <p class="page-desc">Strictly blind end-to-end evaluations across 375 held-out test clips comparing SANADA SOTA against the base research paper's <em>K</em> &gt; 4 complexity ceiling.</p>
                     </div>
 
                     <!-- SUITE OVERVIEW LIQUID GLASS CARD -->
@@ -1090,7 +1090,7 @@
                             <h2 class="card-title">Dataset Suite &amp; Synthesis Telemetry</h2>
                             <span class="badge">13 Partitions · 15,559 Mixtures</span>
                         </div>
-                        <div class="grid-4 mb-0">
+                        <div class="grid-5 mb-0">
                             <div class="stat-tile">
                                 <div class="stat-label">Synthesized Mixtures</div>
                                 <div class="stat-number" id="statTotalClips">15,559</div>
@@ -1111,10 +1111,10 @@
                                 <div class="stat-number" id="statClippingGain">-3.0 dBFS</div>
                                 <div class="stat-sub">0.0 dBFS Max Peak</div>
                             </div>
-                            <div class="stat-tile" id="statPureSpeechTile" style="display: none;">
-                                <div class="stat-label">Pure Speech Accuracy</div>
-                                <div class="stat-number" id="statPureSpeechRejection">98.75%</div>
-                                <div class="stat-sub" id="statPureSpeechSub">1.25% False Pos Rate</div>
+                            <div class="stat-tile" id="statPureSpeechTile" style="display: block;">
+                                <div class="stat-label">Pure Speech Zero-FA</div>
+                                <div class="stat-number" id="statPureSpeechRejection">98.99%</div>
+                                <div class="stat-sub" id="statPureSpeechSub">1.01% Env False Alarm</div>
                             </div>
                         </div>
                     </div>
@@ -1124,156 +1124,31 @@
                         <!-- CHART 1: COUNTING ACCURACY BARS (TASK 1) -->
                         <div class="card chart-card">
                             <div class="chart-header">
-                                <h3 class="chart-title">Task 1: Counting Performance Decay</h3>
-                                <span class="badge badge-xs">Paper baselines</span>
+                                <h3 class="chart-title">Task 1: Blind Source Counting Accuracy</h3>
+                                <span class="badge badge-xs">SANADA SOTA</span>
                             </div>
-                            <p class="chart-desc">Conformer MSE: Exact accuracy (%) &amp; MAE across corpora.</p>
-                            <div id="countingChartContainer" class="chart-container">
-                                <svg class="chart-svg" viewBox="0 0 360 220" fill="none" role="img" aria-label="Counting Performance Decay bar chart">
-                                    <line x1="40" y1="24" x2="40" y2="186" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
-                                    <line x1="40" y1="186" x2="340" y2="186" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
-                                    <text x="34" y="28" text-anchor="end" fill="rgba(255,255,255,0.4)" font-family="var(--font-mono, monospace)" font-size="8">100%</text>
-                                    <text x="34" y="108" text-anchor="end" fill="rgba(255,255,255,0.4)" font-family="var(--font-mono, monospace)" font-size="8">50%</text>
-                                    <text x="34" y="189" text-anchor="end" fill="rgba(255,255,255,0.4)" font-family="var(--font-mono, monospace)" font-size="8">0%</text>
-                                    <g class="chart-bar-group" tabindex="0">
-                                        <rect x="68" y="64.9" width="44" height="121.1" rx="4" fill="#ffffff" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-                                        <text x="90" y="58.9" text-anchor="middle" fill="#ffffff" font-family="var(--font-mono, monospace)" font-size="9" font-weight="600">74.8%</text>
-                                        <text x="90" y="80.9" text-anchor="middle" fill="#000000" font-family="var(--font-mono, monospace)" font-size="8" font-weight="600">MAE 0.32</text>
-                                        <text x="90" y="208" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="var(--font-mono, monospace)" font-size="10">Org-Mix-4</text>
-                                        <title>Org-Mix-4: Exact Acc 74.75% | MAE 0.3243 | RMSE 0.4302</title>
-                                    </g>
-                                    <g class="chart-bar-group" tabindex="0">
-                                        <rect x="168" y="126.9" width="44" height="59.1" rx="4" fill="rgba(255,255,255,0.65)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-                                        <text x="190" y="120.9" text-anchor="middle" fill="#ffffff" font-family="var(--font-mono, monospace)" font-size="9" font-weight="600">36.5%</text>
-                                        <text x="190" y="142.9" text-anchor="middle" fill="#ffffff" font-family="var(--font-mono, monospace)" font-size="8" font-weight="600">MAE 0.88</text>
-                                        <text x="190" y="208" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="var(--font-mono, monospace)" font-size="10">Org-Mix-9</text>
-                                        <title>Org-Mix-9: Exact Acc 36.46% | MAE 0.8766 | RMSE 1.0925</title>
-                                    </g>
-                                    <g class="chart-bar-group" tabindex="0">
-                                        <rect x="268" y="177.0" width="44" height="9.0" rx="4" fill="rgba(255,255,255,0.3)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-                                        <text x="290" y="171.0" text-anchor="middle" fill="#ffffff" font-family="var(--font-mono, monospace)" font-size="9" font-weight="600">5.6%</text>
-                                        <text x="290" y="159.0" text-anchor="middle" fill="#ffffff" font-family="var(--font-mono, monospace)" font-size="8" font-weight="600">MAE 6.73</text>
-                                        <text x="290" y="208" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="var(--font-mono, monospace)" font-size="10">FSD-Mix-32</text>
-                                        <title>FSD-Mix-32: Exact Acc 5.56% | MAE 6.7262 | RMSE 8.0885</title>
-                                    </g>
-                                </svg>
-                            </div>
+                            <p class="chart-desc">2D Spectrogram Ensemble (EAT-Large + SSLAM): Exact accuracy (%) &amp; MAE.</p>
+                            <div id="countingChartContainer" class="chart-container"></div>
                         </div>
 
                         <!-- CHART 2: TAGGING METRICS GROUPED BARS (TASK 2) -->
                         <div class="card chart-card">
                             <div class="chart-header">
-                                <h3 class="chart-title">Task 2: Multi-Label ASL Tagging Metrics</h3>
-                                <span class="badge badge-xs">Paper baselines</span>
+                                <h3 class="chart-title">Task 2: 32-Class Environmental Tagging</h3>
+                                <span class="badge badge-xs">SANADA SOTA</span>
                             </div>
-                            <p class="chart-desc">mAP, Macro F1, and ROC-AUC under Asymmetric Loss.</p>
-                            <div id="taggingChartContainer" class="chart-container">
-                                <svg class="chart-svg" viewBox="0 0 360 220" fill="none" role="img" aria-label="Multi-Label ASL Tagging Metrics grouped bar chart">
-                                    <g class="chart-legend-svg" aria-hidden="true">
-                                        <rect x="70" y="10" width="10" height="10" rx="2" fill="#ffffff"/>
-                                        <text x="84" y="18" fill="rgba(255,255,255,0.85)" font-family="var(--font-mono, monospace)" font-size="9">mAP</text>
-                                        <rect x="145" y="10" width="10" height="10" rx="2" fill="rgba(255,255,255,0.65)"/>
-                                        <text x="159" y="18" fill="rgba(255,255,255,0.85)" font-family="var(--font-mono, monospace)" font-size="9">Macro F1</text>
-                                        <rect x="235" y="10" width="10" height="10" rx="2" fill="rgba(255,255,255,0.30)"/>
-                                        <text x="249" y="18" fill="rgba(255,255,255,0.85)" font-family="var(--font-mono, monospace)" font-size="9">ROC-AUC</text>
-                                    </g>
-                                    <line x1="40" y1="38" x2="40" y2="186" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
-                                    <line x1="40" y1="186" x2="340" y2="186" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
-                                    <text x="34" y="42" text-anchor="end" fill="rgba(255,255,255,0.4)" font-family="var(--font-mono, monospace)" font-size="8">1.0</text>
-                                    <text x="34" y="115" text-anchor="end" fill="rgba(255,255,255,0.4)" font-family="var(--font-mono, monospace)" font-size="8">0.5</text>
-                                    <text x="34" y="189" text-anchor="end" fill="rgba(255,255,255,0.4)" font-family="var(--font-mono, monospace)" font-size="8">0.0</text>
-                                    <g class="chart-group" tabindex="0">
-                                        <rect x="51" y="39.5" width="14" height="146.5" rx="2" fill="#ffffff" stroke="rgba(255,255,255,0.2)" stroke-width="0.8">
-                                            <title>Org-Mix-4 - mAP: 0.9902</title>
-                                        </rect>
-                                        <rect x="68" y="46.2" width="14" height="139.8" rx="2" fill="rgba(255,255,255,0.65)" stroke="rgba(255,255,255,0.2)" stroke-width="0.8">
-                                            <title>Org-Mix-4 - Macro F1: 0.9449</title>
-                                        </rect>
-                                        <rect x="85" y="41.5" width="14" height="144.5" rx="2" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.2)" stroke-width="0.8">
-                                            <title>Org-Mix-4 - ROC-AUC: 0.9765</title>
-                                        </rect>
-                                        <text x="75" y="208" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="var(--font-mono, monospace)" font-size="10">Org-Mix-4</text>
-                                        <title>Org-Mix-4 Tagging: mAP=0.9902, F1=0.9449, AUC=0.9765</title>
-                                    </g>
-                                    <g class="chart-group" tabindex="0">
-                                        <rect x="146" y="51.0" width="14" height="135.0" rx="2" fill="#ffffff" stroke="rgba(255,255,255,0.2)" stroke-width="0.8">
-                                            <title>Org-Mix-9 - mAP: 0.9122</title>
-                                        </rect>
-                                        <rect x="163" y="63.1" width="14" height="122.9" rx="2" fill="rgba(255,255,255,0.65)" stroke="rgba(255,255,255,0.2)" stroke-width="0.8">
-                                            <title>Org-Mix-9 - Macro F1: 0.8305</title>
-                                        </rect>
-                                        <rect x="180" y="56.6" width="14" height="129.4" rx="2" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.2)" stroke-width="0.8">
-                                            <title>Org-Mix-9 - ROC-AUC: 0.8744</title>
-                                        </rect>
-                                        <text x="170" y="208" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="var(--font-mono, monospace)" font-size="10">Org-Mix-9</text>
-                                        <title>Org-Mix-9 Tagging: mAP=0.9122, F1=0.8305, AUC=0.8744</title>
-                                    </g>
-                                    <g class="chart-group" tabindex="0">
-                                        <rect x="241" y="93.3" width="14" height="92.7" rx="2" fill="#ffffff" stroke="rgba(255,255,255,0.2)" stroke-width="0.8">
-                                            <title>FSD-Mix - mAP: 0.6265</title>
-                                        </rect>
-                                        <rect x="258" y="84.6" width="14" height="101.4" rx="2" fill="rgba(255,255,255,0.65)" stroke="rgba(255,255,255,0.2)" stroke-width="0.8">
-                                            <title>FSD-Mix - Macro F1: 0.6849</title>
-                                        </rect>
-                                        <rect x="275" y="94.8" width="14" height="91.2" rx="2" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.2)" stroke-width="0.8">
-                                            <title>FSD-Mix - ROC-AUC: 0.6161</title>
-                                        </rect>
-                                        <text x="265" y="208" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="var(--font-mono, monospace)" font-size="10">FSD-Mix</text>
-                                        <title>FSD-Mix Tagging: mAP=0.6265, F1=0.6849, AUC=0.6161</title>
-                                    </g>
-                                </svg>
-                            </div>
+                            <p class="chart-desc">4-Backbone 2D Ensemble: Macro mAP, Macro F1 &amp; Micro F1 (blind).</p>
+                            <div id="taggingChartContainer" class="chart-container"></div>
                         </div>
 
                         <!-- CHART 3: SI-SDR vs K LINE CHART (TASK 3) -->
                         <div class="card chart-card">
                             <div class="chart-header">
                                 <h3 class="chart-title">Task 3: Separation SI-SDR vs Density (<em>K</em>)</h3>
-                                <span class="badge badge-xs fail">Ceiling &lt; 0 dB</span>
+                                <span class="badge badge-xs pass">Ceiling Broken</span>
                             </div>
-                            <p class="chart-desc">Conv-TasNet separation collapses below 0 dB for <em>K</em> &gt; 4.</p>
-                            <div id="sisdrChartContainer" class="chart-container">
-                                <svg class="chart-svg" viewBox="0 0 360 220" fill="none" role="img" aria-label="Separation SI-SDR vs Density K line chart">
-                                    <line x1="45" y1="28" x2="45" y2="186" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
-                                    <line x1="45" y1="186" x2="336" y2="186" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
-                                    <text x="39" y="31" text-anchor="end" fill="rgba(255,255,255,0.45)" font-family="var(--font-mono, monospace)" font-size="8">+12 dB</text>
-                                    <text x="39" y="117" text-anchor="end" fill="rgba(255,255,255,0.65)" font-family="var(--font-mono, monospace)" font-size="8" font-weight="600">0 dB</text>
-                                    <text x="39" y="189" text-anchor="end" fill="rgba(255,255,255,0.45)" font-family="var(--font-mono, monospace)" font-size="8">-10 dB</text>
-                                    <line x1="45" y1="114.2" x2="336" y2="114.2" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="4 4" stroke-opacity="0.8"/>
-                                    <text x="332" y="108.2" text-anchor="end" fill="#ffffff" font-family="var(--font-mono, monospace)" font-size="8.5" font-weight="600" opacity="0.9">0 dB Failure Line</text>
-                                    <polyline points="45.0,38.1 86.6,77.7 128.1,83.7 211.3,138.6 336.0,175.7" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
-                                    <g class="chart-point-group" tabindex="0">
-                                        <circle cx="45.0" cy="38.1" r="4.5" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
-                                        <text x="45.0" y="31.1" text-anchor="middle" fill="#ffffff" font-family="var(--font-mono, monospace)" font-size="8.5" font-weight="600">+10.6</text>
-                                        <title>K = 2: +10.59 dB (Clean (+10.6 dB))</title>
-                                    </g>
-                                    <g class="chart-point-group" tabindex="0">
-                                        <circle cx="86.6" cy="77.7" r="4.5" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
-                                        <text x="86.6" y="70.7" text-anchor="middle" fill="#ffffff" font-family="var(--font-mono, monospace)" font-size="8.5" font-weight="600">+5.1</text>
-                                        <title>K = 3: +5.08 dB (Usable (+5.1 dB))</title>
-                                    </g>
-                                    <g class="chart-point-group" tabindex="0">
-                                        <circle cx="128.1" cy="83.7" r="4.5" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
-                                        <text x="128.1" y="76.7" text-anchor="middle" fill="#ffffff" font-family="var(--font-mono, monospace)" font-size="8.5" font-weight="600">+4.2</text>
-                                        <title>K = 4: +4.24 dB (Usable Ceiling (+4.2 dB))</title>
-                                    </g>
-                                    <g class="chart-point-group" tabindex="0">
-                                        <circle cx="211.3" cy="138.6" r="4.5" fill="rgba(255,255,255,0.45)" stroke="#000000" stroke-width="1.5" />
-                                        <text x="211.3" y="131.6" text-anchor="middle" fill="#ffffff" font-family="var(--font-mono, monospace)" font-size="8.5" font-weight="600">-3.4</text>
-                                        <title>K = 6: -3.40 dB (Degraded (-3.4 dB))</title>
-                                    </g>
-                                    <g class="chart-point-group" tabindex="0">
-                                        <circle cx="336.0" cy="175.7" r="4.5" fill="rgba(255,255,255,0.45)" stroke="#000000" stroke-width="1.5" />
-                                        <text x="336.0" y="168.7" text-anchor="middle" fill="#ffffff" font-family="var(--font-mono, monospace)" font-size="8.5" font-weight="600">-8.6</text>
-                                        <title>K = 9: -8.57 dB (Intractable (-8.6 dB))</title>
-                                    </g>
-                                    <text x="45.0" y="208" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="var(--font-mono, monospace)" font-size="9">K=2</text>
-                                    <text x="86.6" y="208" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="var(--font-mono, monospace)" font-size="9">K=3</text>
-                                    <text x="128.1" y="208" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="var(--font-mono, monospace)" font-size="9">K=4</text>
-                                    <text x="211.3" y="208" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="var(--font-mono, monospace)" font-size="9">K=6</text>
-                                    <text x="336.0" y="208" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="var(--font-mono, monospace)" font-size="9">K=9</text>
-                                </svg>
-                            </div>
+                            <p class="chart-desc">MossFormer2 Specialists (K=2..4) &amp; Recursive OR-PIT (K=5..9) vs 0 dB line.</p>
+                            <div id="sisdrChartContainer" class="chart-container"></div>
                         </div>
                     </div>
 
@@ -1282,8 +1157,8 @@
                         <!-- TASK 1: COUNTING BENCHMARKS -->
                         <div class="card">
                             <div class="card-header">
-                                <h2 class="card-title">Task 1: Conformer Counting Accuracy</h2>
-                                <span class="badge">MSE Regression</span>
+                                <h2 class="card-title">Task 1: Source Counting Benchmarks (Blind)</h2>
+                                <span class="badge">2D Ensemble</span>
                             </div>
                             <div class="table-responsive">
                                 <table class="data-table">
@@ -1291,7 +1166,7 @@
                                         <tr>
                                             <th>Domain</th>
                                             <th>MAE</th>
-                                            <th>RMSE</th>
+                                            <th>Base Paper</th>
                                             <th>Exact Acc</th>
                                             <th>&plusmn;1 Acc</th>
                                         </tr>
@@ -1304,8 +1179,8 @@
                         <!-- TASK 2: TAGGING BENCHMARKS -->
                         <div class="card">
                             <div class="card-header">
-                                <h2 class="card-title">Task 2: Multi-Label ASL Tagging</h2>
-                                <span class="badge">ASL Loss</span>
+                                <h2 class="card-title">Task 2: 32-Class Environmental Tagging (Blind)</h2>
+                                <span class="badge">4-Arch Ensemble</span>
                             </div>
                             <div class="table-responsive">
                                 <table class="data-table">
@@ -1313,9 +1188,9 @@
                                         <tr>
                                             <th>Domain</th>
                                             <th>Classes</th>
-                                            <th>mAP</th>
+                                            <th>Macro mAP</th>
                                             <th>Macro F1</th>
-                                            <th>ROC-AUC</th>
+                                            <th>Micro F1</th>
                                         </tr>
                                     </thead>
                                     <tbody id="taggingTableBody"></tbody>
@@ -1337,8 +1212,8 @@
                     <!-- TASK 3: COMPLEXITY CEILING SEPARATION TABLE -->
                     <div class="card card-spaced">
                         <div class="card-header">
-                            <h2 class="card-title">Task 3: Conv-TasNet Separation (Complexity Ceiling Benchmark)</h2>
-                            <span class="badge fail">Degrades &lt; 0 dB for <em>K</em> &gt; 4</span>
+                            <h2 class="card-title">Task 3: Speech Separation vs. Base Paper (SI-SDR)</h2>
+                            <span class="badge pass">K=2..9 · O(K) OR-PIT</span>
                         </div>
                         <div class="table-responsive">
                             <table class="data-table">
@@ -1836,7 +1711,7 @@
                         <div class="account-profile-main">
                             <div class="account-avatar-wrapper">
                                 <div class="account-avatar" id="accountAvatarInitial">U</div>
-                                <div class="account-status-ring online" title="Session Active"></div>
+                                <div class="account-status-ring online" title="Signed In"></div>
                             </div>
                             <div class="account-identity">
                                 <div class="account-role-row">

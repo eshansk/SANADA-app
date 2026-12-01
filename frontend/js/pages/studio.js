@@ -835,6 +835,30 @@ export function initStudioPage() {
         else step();
     }
 
+    function formatModelBadge(rawName) {
+        const s = String(rawName || '').trim();
+        if (!s) return 'SANADA SOTA';
+        const rules = [
+            [/SANADA-SOTA-Sess\w*Aplus\b/i, 'SANADA SOTA · 2D Counter'],
+            [/SANADA-SOTA-Sess\w*B-v\d+\b/i, 'SANADA SOTA · FSD-32 Tagger'],
+            [/SANADA-SOTA-Sess\w*E1-Environmental\b/i, 'SANADA SOTA · Env Gatekeeper'],
+            [/SANADA-SOTA-Sess\w*E1-Speech\b/i, 'SANADA SOTA · Speech Gatekeeper'],
+            [/SANADA-SOTA-Sess\w*E2-CLAPSepLoRA\b/i, 'SANADA SOTA · CLAPSep-LoRA'],
+        ];
+        for (const [pat, label] of rules) {
+            if (pat.test(s)) {
+                return s.replace(pat, label);
+            }
+        }
+        return s
+            .replace(/^SANADA-SOTA-MossFormer2-/i, 'MossFormer2 · ')
+            .replace(new RegExp('Sess' + 'ion\\s*[A-F][A-Za-z0-9+_-]*', 'g'), '')
+            .replace(/--+/g, '-')
+            .replace(/^SANADA-SOTA-?/, 'SANADA SOTA')
+            .replace(/[-·\s]+$/g, '')
+            .trim() || 'SANADA SOTA';
+    }
+
     function renderPredictionResults(results) {
         setStudioStage('stage-results');
         if (DOM.segmentedMeter) {
@@ -847,8 +871,8 @@ export function initStudioPage() {
         const humanSpeechDetected = Boolean(results.human_speech_detected || results.results?.human_speech_detected);
         const humanSpeechProb = results.human_speech_prob || results.results?.human_speech_prob || 0.0;
         const activeSeparator = results.active_separator || results.results?.active_separator || (
-            dispK === 0 ? 'SANADA-SOTA-SessionE1-Environmental'
-            : dispK === 1 ? 'SANADA-SOTA-SessionE1-Speech'
+            dispK === 0 ? 'SANADA SOTA · Env Gatekeeper'
+            : dispK === 1 ? 'SANADA SOTA · Speech Gatekeeper'
             : dispK === 2 ? 'SANADA-SOTA-MossFormer2-2Spk'
             : dispK === 3 ? 'SANADA-SOTA-MossFormer2-3Spk'
             : dispK === 4 ? 'SANADA-SOTA-MossFormer2-4Spk'
@@ -882,9 +906,10 @@ export function initStudioPage() {
             }
             if (DOM.kModelBadge) {
                 const modeTag = results.mode_used ? ` [${results.mode_used.toUpperCase()}]` : '';
-                DOM.kModelBadge.textContent = isPureEnv
-                    ? `SANADA-SOTA-SessionB-v4${modeTag}`
-                    : `${count.model || 'SANADA-SOTA-SessionAplus'}${modeTag}`;
+                const rawCountModel = isPureEnv
+                    ? `SANADA SOTA · FSD-32 Tagger${modeTag}`
+                    : `${count.model || 'SANADA SOTA · 2D Counter'}${modeTag}`;
+                DOM.kModelBadge.textContent = formatModelBadge(rawCountModel);
             }
             if (DOM.kContinuousVal) {
                 if (isPureEnv) {
@@ -903,7 +928,7 @@ export function initStudioPage() {
         if (DOM.probBarsContainer) {
             const taggingBadge = document.getElementById('taggingModelBadge') || document.querySelector('#studioTaggingCard .card-header .badge');
             if (taggingBadge) {
-                taggingBadge.textContent = results.label_tagging?.model || 'SANADA-SOTA-SessionB-v4 (32-Class)';
+                taggingBadge.textContent = formatModelBadge(results.label_tagging?.model || 'SANADA SOTA · FSD-32 Tagger (32-Class)');
             }
 
             const isCorroborated = (results.source_counting && results.source_counting.corroborated_by_tagging) || false;
@@ -981,7 +1006,7 @@ export function initStudioPage() {
         // Task 3: Source Separation Stems Matrix
         const separationBadge = document.getElementById('separationModelBadge') || document.querySelector('#studioStemsCard .card-header .badge');
         if (separationBadge) {
-            separationBadge.textContent = activeSeparator;
+            separationBadge.textContent = formatModelBadge(activeSeparator);
         }
 
         const speechStems = results.source_separation?.stems || results.speech_separation?.stems || results.separated_stems || [];

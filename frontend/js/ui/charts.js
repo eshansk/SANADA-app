@@ -55,28 +55,40 @@ export const ChartHelper = {
 
     renderCountingRows(rows) {
         const data = (rows && rows.length > 0) ? rows : PAPER_BENCHMARKS.counting.results;
-        return data.map(row => `
+        return data.map(row => {
+            const paperExact = row.paper_exact_pct !== undefined && row.paper_exact_pct !== null
+                ? `${Number(row.paper_exact_pct).toFixed(2)}%`
+                : 'Not Tested';
+            const exactAcc = Number(row.exact_acc_pct ?? row.exactAccuracyPct).toFixed(2);
+            const relaxedAcc = Number(row.relaxed_acc_pct ?? row.plusMinusOneAccuracyPct).toFixed(2);
+            return `
             <tr>
                 <td><strong>${row.domain || row.corpus}</strong></td>
                 <td class="font-mono">${Number(row.mae).toFixed(4)}</td>
-                <td class="font-mono">${Number(row.rmse).toFixed(4)}</td>
-                <td><span class="badge pass">${row.exact_acc_pct || row.exactAccuracyPct}%</span></td>
-                <td><span class="badge pass">${row.relaxed_acc_pct || row.plusMinusOneAccuracyPct}%</span></td>
+                <td class="font-mono">${paperExact}</td>
+                <td><span class="badge pass">${exactAcc}%</span></td>
+                <td><span class="badge pass">${relaxedAcc}%</span></td>
             </tr>
-        `).join('');
+        `;
+        }).join('');
     },
 
     renderTaggingRows(rows) {
         const data = (rows && rows.length > 0) ? rows : PAPER_BENCHMARKS.tagging.results;
-        return data.map(row => `
+        return data.map(row => {
+            const col5 = row.f1_micro !== undefined
+                ? Number(row.f1_micro).toFixed(4)
+                : Number(row.roc_auc || row.rocAuc).toFixed(4);
+            return `
             <tr>
                 <td><strong>${row.domain || row.corpus}</strong></td>
                 <td>${row.classes || '32 Classes'}</td>
                 <td class="font-mono">${Number(row.map_macro || row.mAP).toFixed(4)}</td>
                 <td class="font-mono">${Number(row.f1_macro || row.macroF1).toFixed(4)}</td>
-                <td class="font-mono">${Number(row.roc_auc || row.rocAuc).toFixed(4)}</td>
+                <td class="font-mono">${col5}</td>
             </tr>
-        `).join('');
+        `;
+        }).join('');
     },
 
     /**
@@ -125,7 +137,7 @@ export const ChartHelper = {
         // Sort ascending by K
         const uniquePoints = Array.from(kMap.values()).sort((a, b) => a.k - b.k);
 
-        const kMin = uniquePoints.length > 0 ? Math.min(uniquePoints[0].k, 1) : 1;
+        const kMin = uniquePoints.length > 0 ? uniquePoints[0].k : 2;
         const kMax = uniquePoints.length > 0 ? Math.max(uniquePoints[uniquePoints.length - 1].k, 9) : 9;
         const getX = (k) => padL + ((k - kMin) / (kMax - kMin)) * plotW;
 
@@ -138,12 +150,14 @@ export const ChartHelper = {
         const polylinePoints = points.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
 
         // Data point markers
-        const markersHtml = points.map(p => `
+        const markersHtml = points.map(p => {
+            const labelY = p.db < 0 ? (p.y + 14) : (p.y - 7);
+            return `
             <g class="chart-point-group" tabindex="0">
                 <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5"
                         fill="${p.db >= 0 ? '#ffffff' : 'rgba(255,255,255,0.45)'}"
                         stroke="#000000" stroke-width="1.5" />
-                <text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}"
+                <text x="${p.x.toFixed(1)}" y="${labelY.toFixed(1)}"
                       text-anchor="middle"
                       fill="#ffffff"
                       font-family="var(--font-mono, monospace)"
@@ -151,7 +165,8 @@ export const ChartHelper = {
                       font-weight="600">${p.db >= 0 ? '+' : ''}${p.db.toFixed(1)}</text>
                 <title>K = ${p.k}: ${p.db >= 0 ? '+' : ''}${p.db.toFixed(2)} dB (${p.status || (p.db >= 0 ? 'Usable' : 'Degraded')})</title>
             </g>
-        `).join('');
+        `;
+        }).join('');
 
         // X-axis tick labels
         const xTicksHtml = points.map(p => `
@@ -217,12 +232,9 @@ export const ChartHelper = {
             const y = (H - padB) - barH;
             const color = whiteOpacities[i] || '#ffffff';
             const fullCorpus = d.corpus || d.domain || '';
-            // Sanitize corpus label to prevent overlapping on X-axis:
-            // "Org-Mix-4 (Max K=4)" -> "Org-Mix-4", "FSD-Mix-32 (Max K=32)" -> "FSD-Mix-32"
-            let corpusName = fullCorpus.split('(')[0].trim();
-            if (corpusName.toLowerCase().startsWith('fsd-mix-32')) corpusName = 'FSD-Mix-32';
-            else if (corpusName.toLowerCase().startsWith('fsd-mix')) corpusName = 'FSD-Mix';
+            const corpusName = d.short_label || fullCorpus.split('(')[0].trim();
             const maeVal = Number(d.mae).toFixed(2);
+            const paperSuffix = d.paper_exact_pct != null ? ` | Base Paper ${d.paper_exact_pct}%` : '';
 
             return `
                 <g class="chart-bar-group" tabindex="0">
@@ -232,12 +244,12 @@ export const ChartHelper = {
                           fill="#ffffff" font-family="var(--font-mono, monospace)" font-size="9" font-weight="600">${acc.toFixed(1)}%</text>
                     <text x="${positions[i]}" y="${(y + 16 < H - padB - 4) ? (y + 16).toFixed(1) : (y - 18).toFixed(1)}"
                           text-anchor="middle"
-                          fill="${i === 0 ? '#000000' : '#ffffff'}"
+                          fill="${i <= 1 ? '#000000' : '#ffffff'}"
                           font-family="var(--font-mono, monospace)"
                           font-size="8" font-weight="600">MAE ${maeVal}</text>
                     <text x="${positions[i]}" y="${H - 12}" text-anchor="middle"
                           fill="rgba(255,255,255,0.7)" font-family="var(--font-mono, monospace)" font-size="10">${corpusName}</text>
-                    <title>${fullCorpus}: Exact Acc ${acc}% | MAE ${Number(d.mae).toFixed(4)} | RMSE ${Number(d.rmse).toFixed(4)}</title>
+                    <title>${fullCorpus}: Exact Acc ${acc}% | MAE ${Number(d.mae).toFixed(4)}${paperSuffix}</title>
                 </g>
             `;
         }).join('');
@@ -282,7 +294,7 @@ export const ChartHelper = {
         const tiers = [
             { key: 'map', label: 'mAP', fill: '#ffffff' },
             { key: 'f1', label: 'Macro F1', fill: 'rgba(255,255,255,0.65)' },
-            { key: 'auc', label: 'ROC-AUC', fill: 'rgba(255,255,255,0.30)' }
+            { key: 'micro', label: 'Micro F1', fill: 'rgba(255,255,255,0.30)' }
         ];
 
         // Legend at the top inside chart
@@ -295,7 +307,7 @@ export const ChartHelper = {
                 <text x="159" y="18" fill="rgba(255,255,255,0.85)" font-family="var(--font-mono, monospace)" font-size="9">Macro F1</text>
 
                 <rect x="235" y="10" width="10" height="10" rx="2" fill="rgba(255,255,255,0.30)"/>
-                <text x="249" y="18" fill="rgba(255,255,255,0.85)" font-family="var(--font-mono, monospace)" font-size="9">ROC-AUC</text>
+                <text x="249" y="18" fill="rgba(255,255,255,0.85)" font-family="var(--font-mono, monospace)" font-size="9">Micro F1</text>
             </g>
         `;
 
@@ -303,14 +315,11 @@ export const ChartHelper = {
             const center = startX + gi * groupGap;
             const mapVal = d.mAP !== undefined ? d.mAP : d.map_macro;
             const f1Val = d.macroF1 !== undefined ? d.macroF1 : d.f1_macro;
-            const aucVal = d.rocAuc !== undefined ? d.rocAuc : d.roc_auc;
+            const microVal = d.f1_micro !== undefined ? d.f1_micro : (d.rocAuc !== undefined ? d.rocAuc : d.roc_auc);
 
-            const values = [mapVal, f1Val, aucVal];
+            const values = [mapVal, f1Val, microVal];
             const fullCorpus = d.corpus || d.domain || '';
-            // Sanitize corpus label to prevent overlapping:
-            // "Org-Mix-4 (4 Speakers)" -> "Org-Mix-4", "FSD-Mix (32 Sound Classes)" -> "FSD-Mix"
-            let corpusName = fullCorpus.split('(')[0].trim();
-            if (corpusName.toLowerCase().startsWith('fsd-mix')) corpusName = 'FSD-Mix';
+            const corpusName = d.short_label || fullCorpus.split('(')[0].trim();
 
             const bars = values.map((val, bi) => {
                 const barH = (val / 1.0) * plotH;
@@ -331,7 +340,7 @@ export const ChartHelper = {
                     ${bars}
                     <text x="${center}" y="${H - 12}" text-anchor="middle"
                           fill="rgba(255,255,255,0.7)" font-family="var(--font-mono, monospace)" font-size="10">${corpusName}</text>
-                    <title>${fullCorpus} Tagging: mAP=${Number(mapVal).toFixed(4)}, F1=${Number(f1Val).toFixed(4)}, AUC=${Number(aucVal).toFixed(4)}</title>
+                    <title>${fullCorpus} Tagging: mAP=${Number(mapVal).toFixed(4)}, Macro F1=${Number(f1Val).toFixed(4)}, Micro F1=${Number(microVal).toFixed(4)}</title>
                 </g>
             `;
         }).join('');

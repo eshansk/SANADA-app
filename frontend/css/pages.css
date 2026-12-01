@@ -1676,7 +1676,8 @@
     .container {
         padding: 0 16px;
     }
-    .grid-4 {
+    .grid-4,
+    .grid-5 {
         grid-template-columns: repeat(2, 1fr);
     }
     .grid-3 {
@@ -1986,7 +1987,8 @@
         grid-template-columns: 1fr;
         gap: 16px;
     }
-    .grid-4 {
+    .grid-4,
+    .grid-5 {
         grid-template-columns: repeat(2, 1fr);
         gap: 12px;
         margin-bottom: 24px;
@@ -2228,7 +2230,8 @@
     .container {
         padding: 0 16px;
     }
-    .grid-4 {
+    .grid-4,
+    .grid-5 {
         gap: 8px;
     }
     .stat-tile {

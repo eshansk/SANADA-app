@@ -434,9 +434,17 @@
         margin-bottom: 24px;
     }
 
+    .grid-5 {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
     .grid-2 > .card,
     .grid-3 > .card,
-    .grid-4 > .card {
+    .grid-4 > .card,
+    .grid-5 > .card {
         margin-bottom: 0;
     }
 }

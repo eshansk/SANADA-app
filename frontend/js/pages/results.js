@@ -37,12 +37,15 @@ export async function loadAnalytics() {
     if (DOM.countingChartContainer) ChartHelper.renderCountingChart(DOM.countingChartContainer, defaultCounting);
     if (DOM.taggingChartContainer) ChartHelper.renderTaggingChart(DOM.taggingChartContainer, defaultTagging);
 
-    if (SOTA_WAVE4_FALLBACK_BENCHMARKS.pure_speech_rejection) {
-        const psr = SOTA_WAVE4_FALLBACK_BENCHMARKS.pure_speech_rejection;
+    const applyPureSpeechTile = (psr) => {
+        if (!psr) return;
+        const pct = psr.zero_false_env_tag_clips_pct ?? psr.speech_detection_accuracy_pct;
         if (DOM.statPureSpeechTile) DOM.statPureSpeechTile.style.display = 'block';
-        if (DOM.statPureSpeechRejection) DOM.statPureSpeechRejection.textContent = `${psr.speech_detection_accuracy_pct}%`;
-        if (DOM.statPureSpeechSub) DOM.statPureSpeechSub.textContent = `${psr.speech_false_positive_rate_pct}% False Pos Rate`;
-    }
+        if (DOM.statPureSpeechRejection) DOM.statPureSpeechRejection.textContent = `${pct}%`;
+        if (DOM.statPureSpeechSub) DOM.statPureSpeechSub.textContent = `${psr.speech_false_positive_rate_pct}% Env False Alarm`;
+    };
+
+    applyPureSpeechTile(SOTA_WAVE4_FALLBACK_BENCHMARKS.pure_speech_rejection);
 
     try {
         const data = await API.getStats();
@@ -63,11 +66,7 @@ export async function loadAnalytics() {
         const psr = data.path_b_benchmarks?.pure_speech_rejection
             || data.pathb_benchmarks?.pure_speech_rejection
             || SOTA_WAVE4_FALLBACK_BENCHMARKS.pure_speech_rejection;
-        if (psr) {
-            if (DOM.statPureSpeechTile) DOM.statPureSpeechTile.style.display = 'block';
-            if (DOM.statPureSpeechRejection) DOM.statPureSpeechRejection.textContent = `${psr.speech_detection_accuracy_pct}%`;
-            if (DOM.statPureSpeechSub) DOM.statPureSpeechSub.textContent = `${psr.speech_false_positive_rate_pct}% False Pos Rate`;
-        }
+        applyPureSpeechTile(psr);
 
         const b = data.sota_benchmarks || data.complexity_ceiling_benchmarks;
         if (b) {
